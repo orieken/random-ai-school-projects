@@ -1,0 +1,33 @@
+{
+  "name": "cursor-copilot-rules",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare": "husky install .husky",
+    "lint": "eslint . --ext .ts,.tsx,.js,.jsx --max-warnings=0",
+    "format": "prettier --write .",
+    "test": "vitest run --coverage",
+    "check:dup": "jscpd --threshold 5 --reporters console",
+    "check:secrets": "gitleaks detect --redact --no-git && secretlint \"**/*\" --ignore \".git/**\"",
+    "check:all": "npm run check:secrets && npm run lint && npm test && npm run check:dup"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/vue": "^8.0.3",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "@vitest/coverage-v8": "^2.0.0",
+    "eslint": "^9.12.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-import": "^2.29.1",
+    "gitleaks": "^8.18.4",
+    "husky": "^9.1.6",
+    "jscpd": "^4.0.0",
+    "lint-staged": "^15.2.10",
+    "prettier": "^3.3.3",
+    "secretlint": "^7.0.0",
+    "@secretlint/secretlint-rule-preset-recommend": "^7.0.0",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.3"
+  }
+}

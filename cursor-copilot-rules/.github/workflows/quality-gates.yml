@@ -1,0 +1,23 @@
+name: quality-gates
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - name: Secret scan (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        with:
+          args: detect --redact --no-git
+      - name: Secretlint
+        run: npx secretlint "**/*" --ignore ".git/**"
+      - name: Lint
+        run: npm run lint
+      - name: Duplicate code check
+        run: npx jscpd --threshold 5 --reporters console
+      - name: Tests + Coverage
+        run: npx vitest run --coverage

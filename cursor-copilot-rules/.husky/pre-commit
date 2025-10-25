@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+npx gitleaks protect --staged --redact
+npx secretlint "**/*" --ignore ".git/**"
+npx lint-staged

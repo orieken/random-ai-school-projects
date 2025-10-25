@@ -1,0 +1,15 @@
+tap "homebrew/core"
+tap "homebrew/cask"
+
+# Core build deps often needed by CPython via pyenv on macOS
+brew "openssl@3"
+brew "readline"
+brew "xz"
+brew "zlib"
+
+# Version manager
+brew "pyenv"
+
+# Nice-to-have CLI tools (optional)
+brew "git"
+brew "jq"

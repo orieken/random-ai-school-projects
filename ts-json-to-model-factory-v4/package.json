@@ -1,0 +1,38 @@
+{
+  "name": "ts-json-to-model-factory",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "ts-jmf": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "start": "node dist/index.js --help",
+    "dev": "ts-node src/index.ts --help",
+    "generate": "npm run build && node dist/index.js --in examples/user.json --entity User --out out --interface --factory --zod --prisma --openapi --tests",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "npm run generate && npx playwright install --with-deps && npx playwright test",
+    "test:e2e": "npm run e2e",
+    "pw:install": "npx playwright install --with-deps",
+    "cucumber": "npm run generate && cucumber-js --require-module ts-node/register --require features/**/*.ts --publish-quiet",
+    "bdd": "npm run generate && npx playwright test -c playwright.bdd.config.ts"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^9.2.0",
+    "change-case": "^5.4.4",
+    "yargs": "^17.7.2",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^11.0.0",
+    "@playwright/test": "^1.48.2",
+    "@types/node": "^20.11.30",
+    "@types/yargs": "^17.0.33",
+    "playwright-bdd": "^8.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.9"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": 1,
+  "username": "jdoe",
+  "email": "jdoe@example.com",
+  "password": "Secret123!",
+  "isActive": true,
+  "roles": ["user", "admin"],
+  "profile": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "bio": "Sample user bio.",
+    "birthDate": "1990-01-01"
+  },
+  "age": 35,
+  "createdAt": "2025-01-01T00:00:00.000Z",
+  "metadata": {
+    "signupSource": "web",
+    "loginCount": 5
+  }
+}
+
